@@ -7,7 +7,7 @@ import { Vehicle, VehicleRepository } from "../domain/vehicle";
 export class MaintenanceService {
   constructor(
     private readonly vehicleRepo: VehicleRepository,
-    private readonly serviceIntervalKm: number = 10_000,
+    private readonly serviceIntervalKm: number = 10000,
   ) {}
 
   isServiceDue(vehicle: Vehicle): boolean {

@@ -12,9 +12,9 @@ describe("SRP Benchmark: Fleet Management System", () => {
       id: "VEH-001",
       licensePlate: "KR-9482X",
       model: "Volvo FH16",
-      purchasePrice: 120_000,
-      odometerKm: 49_500,
-      lastServiceOdometerKm: 40_000,
+      purchasePrice: 120000,
+      odometerKm: 49500,
+      lastServiceOdometerKm: 40000,
       status: "AVAILABLE",
       ...overrides,
     });
@@ -36,8 +36,8 @@ describe("SRP Benchmark: Fleet Management System", () => {
       expect(() => createSampleVehicle({ odometerKm: -10 })).toThrow();
       expect(() =>
         createSampleVehicle({
-          odometerKm: 35_000,
-          lastServiceOdometerKm: 40_000,
+          odometerKm: 35000,
+          lastServiceOdometerKm: 40000,
         }),
       ).toThrow();
     });
@@ -49,8 +49,8 @@ describe("SRP Benchmark: Fleet Management System", () => {
       expect(truck.status).toBe("IN_TRANSIT");
 
       truck.recordTrip(800);
-      expect(truck.odometerKm).toBe(50_300);
-      expect(truck.lastServiceOdometerKm).toBe(40_000); // unchanged until serviced
+      expect(truck.odometerKm).toBe(50300);
+      expect(truck.lastServiceOdometerKm).toBe(40000); // unchanged until serviced
       expect(truck.status).toBe("AVAILABLE");
     });
 
@@ -62,12 +62,12 @@ describe("SRP Benchmark: Fleet Management System", () => {
 
     it("should reset service baseline and make vehicle AVAILABLE upon recordService", () => {
       const truck = createSampleVehicle({
-        odometerKm: 50_300,
+        odometerKm: 50300,
         status: "IN_MAINTENANCE",
       });
 
-      truck.recordService(50_300);
-      expect(truck.lastServiceOdometerKm).toBe(50_300);
+      truck.recordService(50300);
+      expect(truck.lastServiceOdometerKm).toBe(50300);
       expect(truck.status).toBe("AVAILABLE");
     });
   });
@@ -114,11 +114,11 @@ describe("SRP Benchmark: Fleet Management System", () => {
   describe("MaintenanceService", () => {
     it("should detect when service interval is reached and schedule maintenance", async () => {
       const vehicleRepo = new InMemoryVehicleRepository();
-      const maintenanceService = new MaintenanceService(vehicleRepo, 10_000);
+      const maintenanceService = new MaintenanceService(vehicleRepo, 10000);
 
       const truck = createSampleVehicle({
-        odometerKm: 50_300,
-        lastServiceOdometerKm: 40_000,
+        odometerKm: 50300,
+        lastServiceOdometerKm: 40000,
       });
       await vehicleRepo.save(truck);
 
@@ -136,10 +136,10 @@ describe("SRP Benchmark: Fleet Management System", () => {
     const financeService = new FleetFinanceService();
 
     it("should calculate straight-line depreciation accurately", () => {
-      const truck = createSampleVehicle({ purchasePrice: 100_000 });
+      const truck = createSampleVehicle({ purchasePrice: 100000 });
       // 5 years useful life, 10% salvage ($10k) to $18k depreciation/year
-      expect(financeService.calculateDepreciatedValue(truck, 2)).toBe(64_000);
-      expect(financeService.calculateDepreciatedValue(truck, 6)).toBe(10_000);
+      expect(financeService.calculateDepreciatedValue(truck, 2)).toBe(64000);
+      expect(financeService.calculateDepreciatedValue(truck, 6)).toBe(10000);
     });
 
     it("should calculate fuel cost per km and guard against zero distance", () => {
