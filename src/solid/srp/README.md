@@ -70,10 +70,5 @@ src/solid/srp/
 ```bash
 npm install
 npm run srp
+npm run test-srp
 ```
-
-## Key Interview Takeaways
-
-1. **Separate Data from Behavior:** Entities (`Vehicle`) protect their own state invariants, while Services orchestrate cross-entity workflows.
-2. **Isolate Side Effects:** `FleetFinanceService` uses pure functions with zero DB dependencies, making it effortless to unit test.
-3. **Prepare for DIP:** Services depend on `VehicleRepository` interfaces rather than concrete storage classes.
