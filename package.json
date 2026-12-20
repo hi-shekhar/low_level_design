@@ -19,7 +19,9 @@
     "test-cache": "mocha test/proxy/caching/test.ts",
     "test-data-miner": "mocha test/template/data_miner/test.ts",
     "srp": "ts-node src/solid/srp/main.ts",
-    "test-srp": "jest src/solid/srp/srp.test.ts"
+    "test-srp": "jest src/solid/srp/srp.test.ts",
+    "ocp": "ts-node src/solid/ocp/main.ts",
+    "test-ocp": "jest src/solid/ocp/ocp.test.ts"
   },
   "mocha": {
     "require": [

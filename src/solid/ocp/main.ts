@@ -1,44 +1,39 @@
-/**
- * Open/Closed Principle (OCP)
- * 
- * The Open/Closed Principle (OCP) states that a class should be open for extension but closed for modification. 
- * This means you should be able to add new functionality without changing existing code. 
- * Software entities should be open for extension, but closed for modification.
- */
+import {
+  ElectricStrategy,
+  HydrogenStrategy,
+  PetrolStrategy,
+} from "./strategies";
+import {
+  FuelConsumptionStrategy,
+  TripCostCalculator,
+  TripMetrics,
+} from "./tripCost";
 
-// Bad: FuelCalculator needs modification for each new fuel type
-class FuelCalculatorBad {
-    calculateFuelConsumption(vehicle: any, distance: number) {
-        if (vehicle.fuelType === 'gasoline') {
-            return distance / 20; // Example: 20 miles per gallon
-        } else if (vehicle.fuelType === 'electric') {
-            return distance * 0.3; // Example: 0.3 kWh per mile
-        }
-        throw new Error("Invalid fuel type");
-    }
+function runOcpDemo(): void {
+  const calculator = new TripCostCalculator(0.08);
+
+  const trip: TripMetrics = {
+    distanceKm: 350,
+    averageSpeedKmh: 95,
+    payloadTons: 12,
+  };
+
+  const strategies: readonly FuelConsumptionStrategy[] = [
+    new PetrolStrategy(9.5, 1.65),
+    new ElectricStrategy(22, 0.32),
+    new HydrogenStrategy(5.8, 11.5),
+  ];
+
+  console.log(
+    `Trip: ${trip.distanceKm} km @ ${trip.averageSpeedKmh} km/h (${trip.payloadTons}t payload)`,
+  );
+
+  for (const strategy of strategies) {
+    const report = calculator.calculate(trip, strategy);
+    console.log(
+      `[${report.fuelType}] ${report.unitsConsumed} ${report.unit} is $${report.totalCost.toFixed(2)}`,
+    );
+  }
 }
 
-// Good: Use interfaces and abstract classes
-interface FuelConsumptionCalculator {
-    calculateFuelConsumption(distance: number): number;
-}
-
-class PetrolCalculator implements FuelConsumptionCalculator {
-    calculateFuelConsumption(distance: number): number {
-        return distance / 20;
-    }
-}
-
-class ElectricCalculator implements FuelConsumptionCalculator {
-    calculateFuelConsumption(distance: number): number {
-        return distance * 0.3;
-    }
-}
-
-// Good: The FuelCalculator is extensible to support new fuel types without modification.
-class FuelCalculator {
-    calculateFuelConsumption(calculator: FuelConsumptionCalculator, distance: number): number {
-        return calculator.calculateFuelConsumption(distance)
-    }
-}
-
+runOcpDemo();
