@@ -25,7 +25,6 @@ export interface TripCostReport {
 // Closed for modification when new powertrains are added; open via FuelConsumptionStrategy.
 export class TripCostCalculator {
   constructor(private readonly taxRate: number = 0) {
-    console.log("taxRate = ", taxRate, taxRate < 0 && taxRate >= 1);
     if (taxRate < 0 || taxRate >= 1) {
       throw new Error("Tax rate must be between 0 and 1");
     }
