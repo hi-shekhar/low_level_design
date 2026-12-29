@@ -1,79 +1,31 @@
-/**
- * Dependency Inversion Principle:
- * 1. High-level modules should not depend on low-level modules. 
- *    Both should depend on interfaces or abstract classes (abstractions).
- * 2. Interfaces or abstract classes (abstractions) should not depend on concrete implementations (details).
- *    Concrete implementations should depend on interfaces or abstract classes.
- */
+import { InMemoryTripLedger } from "./adapters/inMemoryTripLedger";
+import { StaticFuelPriceProvider } from "./adapters/staticFuelPriceProvider";
+import { DispatchService } from "./dispatchService";
 
-// Bad: (Violating DIP - Tightly Coupled)
-class CarBad {
-    private petrolEngine: PetrolEngine; // Directly depends on PetrolEngine
+function runDipDemo(): void {
+  const priceProvider = new StaticFuelPriceProvider({
+    "TRK-10": 1.65,
+    "VAN-20": 0.34,
+  });
+  const ledger = new InMemoryTripLedger();
+  const service = new DispatchService(priceProvider, ledger);
 
-    constructor() {
-        this.petrolEngine = new PetrolEngine();
-    }
+  const first = service.dispatch({
+    tripId: "TRP-101",
+    vehicleId: "TRK-10",
+    distanceKm: 240,
+    fuelUnitsNeeded: 62,
+  });
 
-    start(): void {
-        this.petrolEngine.start();
-    }
+  const second = service.dispatch({
+    tripId: "TRP-102",
+    vehicleId: "VAN-20",
+    distanceKm: 110,
+    fuelUnitsNeeded: 26,
+  });
+
+  console.log("Dispatched:", [first, second]);
+  console.log("Ledger count:", ledger.listAll().length);
 }
 
-class PetrolEngine {
-    start(): void {
-        console.log("Petrol Engine Started")
-    }
-}
-
-const myCarBad = new CarBad()
-myCarBad.start()
-
-/**
- * Problems:
- * 1. If we want to create a DieselCar, we have to create a new class (DieselCar) and duplicate a lot of code.
- * 2. The CarBad class is tightly coupled to PetrolEngine, making it difficult to test and maintain.
- */
-
-// Good: (Adhering to DIP - Loosely Coupled)
-interface Engine {
-    start(): void;
-}
-
-class PetrolEngineGood implements Engine {
-    start(): void {
-        console.log("Petrol Engine Started");
-    }
-}
-
-class DieselEngineGood implements Engine {
-    start(): void {
-        console.log("Diesel Engine Started");
-    }
-}
-
-class ElectricEngineGood implements Engine {
-    start(): void {
-        console.log("Electric Engine Started")
-    }
-}
-
-class CarGood {
-    private engine: Engine; // Depends on the abstraction (Engine interface)
-
-    constructor(engine: Engine) {
-        this.engine = engine;
-    }
-
-    start(): void {
-        this.engine.start();
-    }
-}
-
-const myPetrolCarGood = new CarGood(new PetrolEngineGood());
-myPetrolCarGood.start();
-
-const myDieselCarGood = new CarGood(new DieselEngineGood());
-myDieselCarGood.start();
-
-const myElectricCarGood = new CarGood(new ElectricEngineGood())
-myElectricCarGood.start()
+runDipDemo();

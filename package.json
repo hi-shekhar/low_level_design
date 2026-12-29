@@ -25,7 +25,9 @@
     "lsp": "ts-node src/solid/lsp/main.ts",
     "test-lsp": "jest src/solid/lsp/lsp.test.ts",
     "isp": "ts-node src/solid/isp/main.ts",
-    "test-isp": "jest src/solid/isp/isp.test.ts"
+    "test-isp": "jest src/solid/isp/isp.test.ts",
+    "dip": "ts-node src/solid/dip/main.ts",
+    "test-dip": "jest src/solid/dip/dip.test.ts"
   },
   "mocha": {
     "require": [
