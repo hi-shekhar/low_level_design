@@ -21,7 +21,11 @@
     "srp": "ts-node src/solid/srp/main.ts",
     "test-srp": "jest src/solid/srp/srp.test.ts",
     "ocp": "ts-node src/solid/ocp/main.ts",
-    "test-ocp": "jest src/solid/ocp/ocp.test.ts"
+    "test-ocp": "jest src/solid/ocp/ocp.test.ts",
+    "lsp": "ts-node src/solid/lsp/main.ts",
+    "test-lsp": "jest src/solid/lsp/lsp.test.ts",
+    "isp": "ts-node src/solid/isp/main.ts",
+    "test-isp": "jest src/solid/isp/isp.test.ts"
   },
   "mocha": {
     "require": [
